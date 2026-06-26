@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NightLocker × ADELA — Smart Locker cho Bar & Pub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void:    #06040A;
+  --deep:    #0D0A14;
+  --card:    #13101C;
+  --card2:   #1A1626;
+  --purple:  #7C3AED;
+  --violet:  #A855F7;
+  --pink:    #EC4899;
+  --gold:    #D4AF37;
+  --gold2:   #F0D060;
+  --ghost:   #F0EEF8;
+  --muted:   #7A7490;
+  --border:  rgba(124,58,237,0.15);
+  --borderp: rgba(124,58,237,0.35);
+  --white:   #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--ghost);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── AMBIENT GLOW BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(124,58,237,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(236,72,153,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(212,175,55,0.04) 0%, transparent 60%);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px;
+  background: rgba(6,4,10,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--ghost);
+}
+.nav-logo em { color: var(--violet); font-style: italic; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: var(--white); font-weight: 600; font-size: 13px;
+  padding: 9px 22px; border-radius: 40px;
+  text-decoration: none; letter-spacing: 0.3px;
+  box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+  transition: all 0.2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(124,58,237,0.6); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 110px 40px 80px;
+  position: relative; overflow: hidden; z-index: 1;
+}
+
+/* signature element: scanline texture */
+#hero::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(124,58,237,0.015) 2px,
+    rgba(124,58,237,0.015) 4px
+  );
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: 40px; padding: 5px 16px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--violet);
+  margin-bottom: 28px; width: fit-content;
+}
+.eyebrow-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 8px var(--pink);
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+.hero-kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; color: var(--muted); margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 7.5vw, 88px);
+  font-weight: 700; line-height: 0.95;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+.hero-h1 .line1 { display: block; color: var(--ghost); }
+.hero-h1 .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--violet), var(--pink), var(--gold));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+.hero-h1 .line3 { display: block; color: rgba(240,238,248,0.3); }
+
+.hero-desc {
+  font-size: 16px; color: var(--muted); line-height: 1.8;
+  max-width: 520px; margin: 24px 0 40px;
+}
+
+/* feature pills row */
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px;
+}
+.hpill {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 40px; padding: 7px 16px;
+  font-size: 12px; font-weight: 500; color: var(--ghost);
+  transition: border-color 0.2s;
+}
+.hpill:hover { border-color: rgba(124,58,237,0.4); }
+.hpill-icon { font-size: 15px; }
+
+.hero-ctas { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn-glow {
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: var(--white); font-weight: 700; font-size: 14px;
+  padding: 14px 32px; border-radius: 40px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 0 32px rgba(124,58,237,0.35), 0 0 64px rgba(236,72,153,0.15);
+  transition: all 0.25s;
+}
+.btn-glow:hover { transform: translateY(-2px); box-shadow: 0 4px 40px rgba(124,58,237,0.55), 0 0 80px rgba(236,72,153,0.2); }
+.btn-ghost {
+  color: var(--ghost); font-size: 14px; font-weight: 500;
+  padding: 14px 24px; border-radius: 40px;
+  border: 1px solid rgba(255,255,255,0.1);
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.25); }
+
+/* ── DIVIDER ── */
+.div-line {
+  height: 1px; position: relative;
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.3), rgba(236,72,153,0.3), transparent);
+  margin: 0 40px;
+}
+
+/* ── SECTIONS ── */
+section { padding: 90px 40px; position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; }
+
+.eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.eyebrow.purple { color: var(--violet); }
+.eyebrow.pink { color: var(--pink); }
+.eyebrow.gold { color: var(--gold); }
+
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4.5vw, 50px);
+  font-weight: 700; line-height: 1.08;
+  color: var(--ghost); margin-bottom: 14px; letter-spacing: -0.5px;
+}
+.sec-title em { color: var(--violet); font-style: italic; }
+.sec-title .pink { color: var(--pink); }
+.sec-title .gold { color: var(--gold); font-style: italic; }
+.sec-sub { font-size: 15px; color: var(--muted); max-width: 520px; line-height: 1.8; }
+
+/* ── FEATURES ── */
+#features { padding-top: 70px; }
+
+.feat-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 52px;
+}
+.feat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 36px 30px;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.feat-card:hover { transform: translateY(-4px); }
+.feat-card.f1:hover { border-color: rgba(124,58,237,0.4); }
+.feat-card.f2:hover { border-color: rgba(236,72,153,0.4); }
+.feat-card.f3:hover { border-color: rgba(212,175,55,0.4); }
+.feat-card.f4:hover { border-color: rgba(168,85,247,0.4); }
+
+/* glow top edge on hover */
+.feat-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  opacity: 0; transition: opacity 0.3s;
+}
+.feat-card.f1::before { background: linear-gradient(90deg, transparent, var(--violet), transparent); }
+.feat-card.f2::before { background: linear-gradient(90deg, transparent, var(--pink), transparent); }
+.feat-card.f3::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.feat-card.f4::before { background: linear-gradient(90deg, transparent, var(--violet), transparent); }
+.feat-card:hover::before { opacity: 1; }
+
+/* big ambient number */
+.feat-num {
+  position: absolute; top: 12px; right: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px; font-weight: 700; line-height: 1;
+  opacity: 0.06; pointer-events: none;
+}
+.f1 .feat-num { color: var(--violet); }
+.f2 .feat-num { color: var(--pink); }
+.f3 .feat-num { color: var(--gold); }
+.f4 .feat-num { color: var(--violet); }
+
+.feat-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 20px;
+}
+.f1 .feat-icon { background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25); }
+.f2 .feat-icon { background: rgba(236,72,153,0.12); border: 1px solid rgba(236,72,153,0.25); }
+.f3 .feat-icon { background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.25); }
+.f4 .feat-icon { background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.25); }
+
+.feat-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700; color: var(--ghost);
+  margin-bottom: 10px; line-height: 1.2;
+}
+.feat-desc { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 18px; }
+.feat-tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 40px;
+}
+.f1 .feat-tag { background: rgba(124,58,237,0.15); color: var(--violet); }
+.f2 .feat-tag { background: rgba(236,72,153,0.15); color: var(--pink); }
+.f3 .feat-tag { background: rgba(212,175,55,0.15); color: var(--gold); }
+.f4 .feat-tag { background: rgba(168,85,247,0.15); color: var(--violet); }
+
+/* ── WHY NIGHTLOCKER ── */
+#why { background: var(--deep); padding-top: 90px; padding-bottom: 90px; }
+#why .inner { max-width: 1140px; margin: 0 auto; padding: 0 40px; }
+
+.why-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 52px;
+}
+.why-card {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 24px;
+  transition: border-color 0.25s;
+}
+.why-card:hover { border-color: var(--borderp); }
+.why-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+.why-title { font-size: 15px; font-weight: 700; color: var(--ghost); margin-bottom: 8px; }
+.why-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.why-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; color: var(--violet);
+  margin-top: 10px; display: block;
+}
+
+/* ── MODEL ── */
+#model { padding: 90px 40px; }
+
+.model-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  align-items: start; margin-top: 52px;
+}
+
+.model-box {
+  background: var(--card); border-radius: 20px; overflow: hidden;
+}
+.model-box-head {
+  padding: 22px 28px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.model-box-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+}
+.model-box-label.purple { color: var(--violet); }
+.model-box-label.pink { color: var(--pink); }
+.model-box-name { font-size: 16px; font-weight: 700; color: var(--ghost); margin-top: 2px; }
+.model-box-body { padding: 24px 28px; }
+
+.model-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.model-row:last-child { border-bottom: none; }
+.model-row-label { font-size: 13px; color: var(--muted); }
+.model-row-val { font-size: 13px; font-weight: 700; color: var(--ghost); text-align: right; }
+.model-row-val.purple { color: var(--violet); }
+.model-row-val.pink { color: var(--pink); }
+.model-row-val.gold { color: var(--gold); }
+.model-row-val.green { color: #34D399; }
+
+.model-total {
+  margin-top: 16px; padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(236,72,153,0.08));
+  border: 1px solid rgba(124,58,237,0.25); border-radius: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.model-total-label { font-size: 13px; font-weight: 700; color: var(--ghost); }
+.model-total-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700;
+  background: linear-gradient(90deg, var(--violet), var(--pink));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* revenue calc */
+.calc-box {
+  background: var(--card); border: 1px solid rgba(124,58,237,0.2);
+  border-radius: 20px; padding: 28px;
+}
+.calc-title {
+  font-size: 14px; font-weight: 700; color: var(--ghost); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 8px;
+}
+.calc-title::before { content: '◆'; color: var(--violet); font-size: 10px; }
+.calc-field { margin-bottom: 20px; }
+.calc-field label {
+  display: block; font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.calc-field input[type=range] { width: 100%; accent-color: var(--violet); cursor: pointer; }
+.calc-field-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; color: var(--violet); margin-top: 4px;
+}
+.calc-result {
+  background: var(--deep); border-radius: 14px; padding: 20px;
+  text-align: center; border: 1px solid var(--border);
+  margin-top: 4px;
+}
+.calc-result-label {
+  font-size: 11px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 1.5px; margin-bottom: 6px;
+}
+.calc-result-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 700; line-height: 1;
+  background: linear-gradient(90deg, var(--violet), var(--pink));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.calc-result-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+/* ── QUOTE ── */
+#quote {
+  padding: 70px 40px;
+  text-align: center; position: relative; z-index: 1;
+}
+.quote-wrap {
+  max-width: 780px; margin: 0 auto;
+  position: relative;
+}
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px; line-height: 0.6;
+  color: var(--violet); opacity: 0.2;
+  position: absolute; top: -10px; left: -20px;
+  pointer-events: none;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3.5vw, 36px);
+  font-weight: 600; font-style: italic;
+  color: var(--ghost); line-height: 1.5;
+  padding: 0 40px;
+}
+.quote-attr {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 24px; font-size: 12px; color: var(--muted);
+  letter-spacing: 0.5px;
+}
+.quote-attr::before, .quote-attr::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border));
+}
+.quote-attr::after { background: linear-gradient(270deg, transparent, var(--border)); }
+
+/* ── CTA ── */
+#cta {
+  padding: 100px 40px;
+  text-align: center; position: relative; z-index: 1; overflow: hidden;
+}
+.cta-glow {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.cta-inner { position: relative; z-index: 1; }
+
+.cta-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 700; line-height: 1.08;
+  color: var(--ghost); margin-bottom: 14px;
+}
+.cta-h em { font-style: italic; color: var(--violet); }
+.cta-p { font-size: 15px; color: var(--muted); max-width: 500px; margin: 0 auto 44px; line-height: 1.8; }
+
+.steps {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+  max-width: 860px; margin: 0 auto 52px;
+}
+.step-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px 22px;
+  transition: border-color 0.25s;
+}
+.step-card:hover { border-color: var(--borderp); }
+.step-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700; color: var(--violet);
+  margin: 0 auto 16px;
+}
+.step-title { font-size: 14px; font-weight: 700; color: var(--ghost); margin-bottom: 8px; }
+.step-desc { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+.cta-contact {
+  display: inline-flex; align-items: center; gap: 28px;
+  background: var(--card); border: 1px solid var(--borderp);
+  border-radius: 18px; padding: 26px 36px;
+  max-width: 640px;
+  box-shadow: 0 0 60px rgba(124,58,237,0.1);
+}
+.cta-info { text-align: left; }
+.cta-info p { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.cta-info strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--ghost); display: block; margin-bottom: 3px;
+}
+.cta-info span { font-size: 12px; color: var(--violet); }
+.cta-btn {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: var(--white); font-weight: 700; font-size: 13px;
+  padding: 13px 26px; border-radius: 40px; text-decoration: none;
+  white-space: nowrap; transition: all 0.22s;
+  box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+}
+.cta-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 30px rgba(124,58,237,0.5); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border); padding: 24px 40px;
+  text-align: center; font-size: 11px; color: rgba(122,116,144,0.5);
+  position: relative; z-index: 1;
+}
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+
+/* ── P&L TABLE ── */
+.pnl-section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--violet);
+  margin-bottom: 8px;
+}
+.pnl-table { margin-bottom: 20px; }
+.pnl-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.pnl-label { font-size: 12px; color: var(--muted); }
+.pnl-input {
+  width: 120px; background: var(--deep);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 10px; color: var(--ghost); font-size: 13px;
+  font-family: 'DM Sans', sans-serif; text-align: right;
+  outline: none; transition: border-color 0.2s;
+}
+.pnl-input:focus { border-color: var(--borderp); }
+
+.pnl-result-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-top: 4px;
+}
+.pnl-result-item {
+  background: var(--deep); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+}
+.pnl-result-item.highlight {
+  border-color: rgba(212,175,55,0.3);
+  background: rgba(212,175,55,0.05);
+  grid-column: span 2;
+}
+.pnl-result-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.pnl-result-val { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; }
+.pnl-result-val.purple { color: var(--violet); }
+.pnl-result-val.pink { color: var(--pink); }
+.pnl-result-val.gold { color: var(--gold2); font-size: 28px; }
+.pnl-sub-result {
+  font-size: 11px; color: var(--violet); margin-bottom: 6px;
+  padding: 5px 10px; background: rgba(124,58,237,0.08);
+  border-radius: 6px; border-left: 2px solid var(--violet);
+}
+.pnl-hint {
+  font-size: 11px; color: var(--muted); margin-bottom: 10px;
+  padding: 6px 10px; background: rgba(255,255,255,0.03);
+  border-radius: 6px; line-height: 1.6;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  nav { padding: 12px 16px; }
+  .nav-logo { font-size: 15px; }
+  .nav-cta { font-size: 11px; padding: 8px 16px; }
+
+  #hero { padding: 88px 16px 56px; }
+  .hero-h1 { font-size: 42px; letter-spacing: -1px; }
+  .hero-pills { gap: 8px; }
+  .hpill { font-size: 11px; }
+  .hero-ctas { flex-direction: column; }
+  .btn-glow, .btn-ghost { width: 100%; justify-content: center; text-align: center; }
+
+  section { padding: 60px 16px; }
+  #why .inner { padding: 0 16px; }
+  #model, #quote, #cta { padding: 60px 16px; }
+  .div-line { margin: 0 16px; }
+
+  .feat-grid { grid-template-columns: 1fr; gap: 12px; }
+  .feat-card { padding: 26px 22px; }
+
+  .why-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  .model-layout { grid-template-columns: 1fr; gap: 16px; }
+
+  .steps { grid-template-columns: 1fr; gap: 12px; max-width: 100%; }
+  .cta-contact { flex-direction: column; text-align: center; padding: 22px 18px; gap: 18px; width: 100%; max-width: 100%; }
+  .cta-info { text-align: center; }
+  .cta-btn { width: 100%; text-align: center; }
+
+  .quote-text { font-size: 20px; padding: 0 10px; }
+  .quote-mark { font-size: 80px; left: -8px; }
+
+  footer { padding: 20px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Night<em>Locker</em> × ADELA</div>
+  <a href="#cta" class="nav-cta">Liên hệ hợp tác →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow"><div class="eyebrow-dot"></div>Giải pháp cho Bar · Pub · Club</div>
+
+  <p class="hero-kicker">Khách hàng của bạn xứng đáng được phục vụ tốt hơn —</p>
+
+  <h1 class="hero-h1">
+    <span class="line1">Cả đêm tự do.</span>
+    <span class="line2">Không lo gì cả.</span>
+    <span class="line3">Từ lúc bước vào.</span>
+  </h1>
+
+  <p class="hero-desc">
+    Smart locker tích hợp tại quầy lễ tân bar — gửi đồ, treo áo, xịt nước hoa, mua sản phẩm cá nhân — tất cả trong một tủ, vận hành tự động, không cần nhân viên trực.
+  </p>
+
+  <div class="hero-pills">
+    <div class="hpill"><span class="hpill-icon">🔐</span>Gửi giữ đồ</div>
+    <div class="hpill"><span class="hpill-icon">🧥</span>Treo áo quần</div>
+    <div class="hpill"><span class="hpill-icon">✨</span>Xịt nước hoa</div>
+    <div class="hpill"><span class="hpill-icon">🛍️</span>Mini vending</div>
+    <div class="hpill"><span class="hpill-icon">🌙</span>24/7 tự động</div>
+    <div class="hpill"><span class="hpill-icon">📦</span>8 ô / tủ</div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#features" class="btn-glow">Xem tính năng ↓</a>
+    <a href="#model" class="btn-ghost">Mô hình hợp tác →</a>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="eyebrow purple">Tính năng</div>
+  <h2 class="sec-title reveal">Bốn dịch vụ.<br><em>Một tủ thông minh.</em></h2>
+  <p class="sec-sub reveal">Được thiết kế riêng cho môi trường nightlife — nơi tốc độ, sự riêng tư và trải nghiệm là tất cả.</p>
+
+  <div class="feat-grid">
+
+    <div class="feat-card f1 reveal">
+      <div class="feat-num">01</div>
+      <div class="feat-icon">🔐</div>
+      <div class="feat-title">Gửi giữ đồ & hành lý</div>
+      <p class="feat-desc">Khách gửi túi xách, ba lô, jacket vào ô khóa điện tử — mở bằng QR hoặc OTP qua điện thoại. Không cần nhờ ai trông giữ, không lo mất mát trong đêm vui.</p>
+      <div class="feat-tag">Khóa QR · OTP · Camera 24/7</div>
+    </div>
+
+    <div class="feat-card f2 reveal">
+      <div class="feat-num">02</div>
+      <div class="feat-icon">🧥</div>
+      <div class="feat-title">Treo & giữ áo quần</div>
+      <p class="feat-desc">Ô tủ cỡ lớn có móc treo tích hợp — khách gửi áo khoác, vest, túi xách lớn mà không bị nhăn nhúm. Lý tưởng cho bar cao cấp và sự kiện dress code.</p>
+      <div class="feat-tag">Ô cỡ L · Móc treo · Chống nhăn</div>
+    </div>
+
+    <div class="feat-card f3 reveal">
+      <div class="feat-num">03</div>
+      <div class="feat-icon">✨</div>
+      <div class="feat-title">Trạm xịt nước hoa</div>
+      <p class="feat-desc">Tích hợp dispenser nước hoa ngay trong tủ — khách chọn mùi, xịt, thanh toán QR trong 15 giây. Không cần nhân viên, không cần quản lý thủ công.</p>
+      <div class="feat-tag">Auto Dispenser · QR Pay · Premium Scent</div>
+    </div>
+
+    <div class="feat-card f4 reveal">
+      <div class="feat-num">04</div>
+      <div class="feat-icon">🛍️</div>
+      <div class="feat-title">Mini Vending — Sản phẩm cá nhân</div>
+      <p class="feat-desc">Bao cao su, son môi, bông tẩy trang, băng vệ sinh, kẹo cao su, nước mắt nhân tạo... Mua kín đáo, thanh toán tự động, giao ngay trong 10 giây. Không cần xếp hàng, không cần gặp ai.</p>
+      <div class="feat-tag">30 slot · Kín đáo · Vending tự động</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- WHY -->
+<div id="why">
+  <div class="inner">
+    <div class="eyebrow pink">Lợi thế</div>
+    <h2 class="sec-title reveal">Tại sao bar của bạn<br>cần <span class="pink">NightLocker</span>.</h2>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">💰</span>
+        <div class="why-title">Thêm doanh thu thụ động</div>
+        <p class="why-desc">Phí gửi đồ, xịt nước hoa, vending machine — tất cả chạy tự động trong khi bạn tập trung phục vụ khách. Doanh thu thêm không cần thêm nhân sự.</p>
+        <span class="why-val">Tự động 24/7</span>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">⭐</span>
+        <div class="why-title">Nâng tầm trải nghiệm</div>
+        <p class="why-desc">Khách đến bar cao cấp kỳ vọng dịch vụ toàn diện. NightLocker biến hành trình từ cửa vào đến sàn nhảy trở thành trải nghiệm đáng nhớ.</p>
+        <span class="why-val">Premium service</span>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🔧</span>
+        <div class="why-title">Không tốn nhân lực</div>
+        <p class="why-desc">Hệ thống tự vận hành hoàn toàn — khách tự phục vụ qua màn hình cảm ứng. ADELA quản lý kỹ thuật từ xa, bar chỉ cần bổ sung hàng định kỳ.</p>
+        <span class="why-val">Zero staff needed</span>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">📍</span>
+        <div class="why-title">Hạ tầng ADELA sẵn có</div>
+        <p class="why-desc">Backend Elmer vận hành 100+ điểm, API mở, dashboard realtime. Không cần xây hệ thống từ đầu — deploy trong 2 tuần.</p>
+        <span class="why-val">2 tuần deploy</span>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🔒</span>
+        <div class="why-title">An toàn & kín đáo</div>
+        <p class="why-desc">Khách mua sản phẩm nhạy cảm (bao cao su, son...) hoàn toàn ẩn danh — không ai nhìn thấy, không phải giao tiếp, không ngại ngùng.</p>
+        <span class="why-val">100% privacy</span>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">📊</span>
+        <div class="why-title">Data & insights</div>
+        <p class="why-desc">Biết khách dùng dịch vụ nào nhiều nhất, giờ nào cao điểm, sản phẩm nào bán chạy — để tối ưu trải nghiệm và doanh thu liên tục.</p>
+        <span class="why-val">Realtime dashboard</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- QUOTE -->
+<div id="quote">
+  <div class="quote-wrap">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">Một đêm tốt bắt đầu từ khoảnh khắc khách bước qua cửa — không phải từ lúc họ tìm được chỗ để túi.</p>
+    <div class="quote-attr">NightLocker × ADELA Building · 2025</div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- MODEL -->
+<section id="model">
+  <div class="eyebrow gold">Mô hình hợp tác</div>
+  <h2 class="sec-title reveal">Mua một lần.<br><span class="gold">Thu mãi mãi.</span></h2>
+  <p class="sec-sub reveal">Mua tủ 1 lần — sở hữu vĩnh viễn. Bao gồm toàn bộ phần cứng, phần mềm và lắp đặt. Chỉ tính phí cổng thanh toán theo giao dịch thực tế.</p>
+
+  <div class="model-layout">
+
+    <div>
+      <div class="model-box reveal">
+        <div class="model-box-head">
+          <div>
+            <div class="model-box-label purple">Chi phí đầu tư</div>
+            <div class="model-box-name">1 tủ NightLocker — 8 ô</div>
+          </div>
+        </div>
+        <div class="model-box-body">
+          <div class="model-row">
+            <div class="model-row-label">6 ô gửi giữ đồ (khóa điện tử)</div>
+            <div class="model-row-val purple">✓ Bao gồm</div>
+          </div>
+          <div class="model-row">
+            <div class="model-row-label">1 ô vending machine (30 slot)</div>
+            <div class="model-row-val purple">✓ Bao gồm</div>
+          </div>
+          <div class="model-row">
+            <div class="model-row-label">1 ô dispenser nước hoa</div>
+            <div class="model-row-val purple">✓ Bao gồm</div>
+          </div>
+          <div class="model-row">
+            <div class="model-row-label">Phần mềm quản lý & app</div>
+            <div class="model-row-val purple">✓ Bao gồm</div>
+          </div>
+          <div class="model-row">
+            <div class="model-row-label">Lắp đặt & cấu hình</div>
+            <div class="model-row-val green">✓ Miễn phí</div>
+          </div>
+          <div class="model-row">
+            <div class="model-row-label">Phí cổng thanh toán</div>
+            <div class="model-row-val pink">0,5%/GD · tối thiểu 900đ</div>
+          </div>
+          <div class="model-row">
+            <div class="model-row-label">Phí bảo trì hàng tháng</div>
+            <div class="model-row-val green">0 đ</div>
+          </div>
+          <div class="model-total">
+            <span class="model-total-label">Giá trọn gói 1 tủ</span>
+            <span class="model-total-val">30.000.000 đ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-box reveal">
+      <div class="calc-title">Tự tính P&amp;L cho bar của bạn</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:20px;line-height:1.7;">Điền số liệu thực tế — kết quả cập nhật ngay.</p>
+
+      <div class="pnl-section-label">🔐 Gửi giữ đồ (6 ô cố định)</div>
+      <div class="pnl-row">
+        <span class="pnl-label">Phí gửi / lượt (đ)</span>
+        <input class="pnl-input" type="number" id="i1" value="30000" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row">
+        <span class="pnl-label">Lượt / ô / đêm</span>
+        <input class="pnl-input" type="number" id="i2" value="3" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row" style="margin-bottom:18px;">
+        <span class="pnl-label">Số đêm mở / tháng</span>
+        <input class="pnl-input" type="number" id="i3" value="26" oninput="pnlCalc()">
+      </div>
+
+      <div class="pnl-section-label" style="margin-top:18px;">🛍️ Vending machine</div>
+      <div class="pnl-row">
+        <span class="pnl-label">Giá mua vào / sp (đ)</span>
+        <input class="pnl-input" type="number" id="i4" value="20000" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row">
+        <span class="pnl-label">Giá bán ra / sp (đ)</span>
+        <input class="pnl-input" type="number" id="i5" value="50000" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row" style="margin-bottom:4px;">
+        <span class="pnl-label">Số sp bán / tháng</span>
+        <input class="pnl-input" type="number" id="i6" value="0" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-sub-result" id="vend-margin">Biên LN: —</div>
+
+      <div class="pnl-section-label" style="margin-top:18px;">✨ Nước hoa</div>
+      <div class="pnl-hint">💡 1 chai 100ml ≈ 250 lần xịt · 1 chai 50ml ≈ 125 lần xịt (mỗi lần ~0,4ml)</div>
+      <div class="pnl-row">
+        <span class="pnl-label">Giá mua vào / chai (đ)</span>
+        <input class="pnl-input" type="number" id="i7" value="500000" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row">
+        <span class="pnl-label">Dung tích chai (ml)</span>
+        <input class="pnl-input" type="number" id="i8" value="100" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row">
+        <span class="pnl-label">ml / lần xịt</span>
+        <input class="pnl-input" type="number" id="i9" value="0.4" step="0.1" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row">
+        <span class="pnl-label">Giá bán / lần xịt (đ)</span>
+        <input class="pnl-input" type="number" id="i10" value="20000" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-row" style="margin-bottom:4px;">
+        <span class="pnl-label">Số lần xịt / tháng</span>
+        <input class="pnl-input" type="number" id="i11" value="0" oninput="pnlCalc()">
+      </div>
+      <div class="pnl-sub-result" id="perf-margin" style="margin-bottom:20px;">Giá vốn/lần xịt: — · Biên LN: —</div>
+
+      <div class="pnl-result-grid">
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Doanh thu thô / tháng</div>
+          <div class="pnl-result-val purple" id="r1">—</div>
+        </div>
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Lợi nhuận gộp</div>
+          <div class="pnl-result-val pink" id="r2">—</div>
+        </div>
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Phí TT (0,5% · min 900đ)</div>
+          <div class="pnl-result-val" style="color:var(--muted)" id="r3">—</div>
+        </div>
+        <div class="pnl-result-item">
+          <div class="pnl-result-label">Hoàn vốn 30 triệu</div>
+          <div class="pnl-result-val purple" id="r5">—</div>
+        </div>
+        <div class="pnl-result-item highlight">
+          <div class="pnl-result-label">Lợi nhuận ròng / tháng</div>
+          <div class="pnl-result-val gold" id="r4">—</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="eyebrow purple" style="display:flex;justify-content:center;margin-bottom:16px;">Bắt đầu</div>
+    <h2 class="cta-h reveal">
+      Nâng tầm bar của bạn<br>
+      <em>bắt đầu từ đêm nay.</em>
+    </h2>
+    <p class="cta-p reveal">
+      Từ lúc khách bước qua cửa đến lúc họ kể lại cho bạn bè — mỗi khoảnh khắc đều là cơ hội tạo ấn tượng. NightLocker giúp bạn không bỏ lỡ cái nào.
+    </p>
+
+    <div class="steps">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Khảo sát & tư vấn</div>
+        <div class="step-desc">ADELA đến tham quan mặt bằng, tư vấn vị trí đặt tủ, số ô và cấu hình phù hợp với bar của bạn.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Ký hợp đồng & thiết kế</div>
+        <div class="step-desc">Xác nhận cấu hình, tùy chỉnh màu sắc tủ theo brand bar, ký hợp đồng dịch vụ hàng tháng.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Lắp đặt & khai trương</div>
+        <div class="step-desc">Hoàn tất trong 1–2 tuần. ADELA training staff, go-live ngay — khách đêm đó đã dùng được.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;">
+      <div class="cta-contact reveal">
+        <div class="cta-info">
+          <p>Liên hệ nhận tư vấn & báo giá</p>
+          <strong>ADELA Building · NightLocker</strong>
+          <span>adela@adela.vn · Hà Nội & TP. Hồ Chí Minh</span>
+        </div>
+        <a href="mailto:adela@adela.vn?subject=NightLocker - Báo giá cho Bar/Pub" class="cta-btn">Liên hệ ngay →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Công ty Cổ phần Adela Building · NightLocker — Smart Locker cho Bar, Pub & Club · adela.vn</p>
+</footer>
+
+<script>
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i*70);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Calculator
+function pnlCalc() {
+  const v = id => parseFloat(document.getElementById(id).value) || 0;
+  const fmt = n => {
+    if (Math.abs(n) >= 1000000) return (n/1000000).toFixed(1) + ' triệu';
+    if (Math.abs(n) >= 1000) return (n/1000).toFixed(0) + 'k';
+    return n.toFixed(0);
+  };
+
+  // Gửi đồ: 6 ô cố định, 100% margin
+  const storageRev = 6 * v('i1') * v('i2') * v('i3');
+  const storageProfit = storageRev;
+
+  // Vending: giá mua vào, giá bán ra, số sp/tháng
+  const vendBuy  = v('i4');
+  const vendSell = v('i5');
+  const vendQty  = v('i6');
+  const vendRev  = vendSell * vendQty;
+  const vendCost = vendBuy  * vendQty;
+  const vendProfit = vendRev - vendCost;
+  const vendMargin = vendRev > 0 ? ((vendProfit/vendRev)*100).toFixed(0) : 0;
+  const vEl = document.getElementById('vend-margin');
+  if (vEl) vEl.textContent = vendQty > 0
+    ? `Doanh thu: ${fmt(vendRev)}đ · Giá vốn: ${fmt(vendCost)}đ · Biên LN: ${vendMargin}%`
+    : 'Điền số sp bán / tháng để tính';
+
+  // Nước hoa: tính giá vốn/lần xịt từ chai
+  const perfBuy    = v('i7');   // giá chai
+  const perfMl     = v('i8');   // ml/chai
+  const mlPerShot  = v('i9') || 0.4;
+  const shotsPerBottle = perfMl / mlPerShot;
+  const costPerShot = shotsPerBottle > 0 ? perfBuy / shotsPerBottle : 0;
+  const perfSellPrice = v('i10'); // giá bán/lần
+  const perfQty    = v('i11');  // số lần/tháng
+  const perfRev    = perfSellPrice * perfQty;
+  const perfCost   = costPerShot * perfQty;
+  const perfProfit = perfRev - perfCost;
+  const perfMargin = perfRev > 0 ? ((perfProfit/perfRev)*100).toFixed(0) : 0;
+  const pEl = document.getElementById('perf-margin');
+  if (pEl) pEl.textContent = shotsPerBottle > 0
+    ? `1 chai → ${shotsPerBottle.toFixed(0)} lần xịt · Giá vốn/lần: ${fmt(costPerShot)}đ · Biên LN: ${perfMargin}%`
+    : 'Điền dung tích chai để tính';
+
+  const totalRev   = storageRev + vendRev + perfRev;
+  const grossProfit = storageProfit + vendProfit + perfProfit;
+
+  // Phí TT: 0,5% tổng DT, min 900đ/GD
+  const numTx = (6 * v('i2') * v('i3')) + vendQty + perfQty;
+  const paymentFee = Math.max(totalRev * 0.005, numTx * 900);
+
+  const net = grossProfit - paymentFee;
+  const capex = 30000000;
+  const payback = net > 0 ? Math.ceil(capex / net) : null;
+
+  document.getElementById('r1').textContent = fmt(totalRev) + ' đ';
+  document.getElementById('r2').textContent = fmt(grossProfit) + ' đ';
+  document.getElementById('r3').textContent = '−' + fmt(paymentFee) + ' đ';
+  document.getElementById('r4').textContent = net > 0 ? fmt(net) + ' đ' : '—';
+  document.getElementById('r5').textContent = payback ? '~' + payback + ' tháng' : '—';
+}
+pnlCalc();
+</script>
+</body>
+</html>
